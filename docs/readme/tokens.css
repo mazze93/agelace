@@ -1,0 +1,34 @@
+/* platekit-compatible tokens — agelace lamp/archive palette
+   (mirrors app/src/styles/tokens.css; light + dark). */
+:root {
+  --paper: #ede5d4;
+  --ink: #231d16;
+  --ink-muted: #5a4e3f;
+  --line: #231d16;
+
+  --accent-1: #ac361b; /* rubric */
+  --accent-2: #3c7062; /* verdigris */
+  --accent-3: #2f5f8a; /* focus blue */
+
+  --tag-bg-1: #f0d8cf; --accent-ink-1: #8a2a14;
+  --tag-bg-2: #d5e4df; --accent-ink-2: #2a5046;
+  --tag-bg-3: #d4e0ec; --accent-ink-3: #244a6a;
+
+  --display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --body: "Alegreya", "Iowan Old Style", Georgia, serif;
+}
+
+[data-theme="dark"] {
+  --paper: #15120e;
+  --ink: #e8dec8;
+  --ink-muted: #b8aa90;
+  --line: #e8dec8;
+
+  --accent-1: #e0643c;
+  --accent-2: #6fb3a0;
+  --accent-3: #8cb8e0;
+
+  --tag-bg-1: #2a1a14; --accent-ink-1: #f0a080;
+  --tag-bg-2: #1a2824; --accent-ink-2: #9ed4c4;
+  --tag-bg-3: #1a2430; --accent-ink-3: #b0d0f0;
+}
