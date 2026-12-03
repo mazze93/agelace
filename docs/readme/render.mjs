@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Offline README plate renderer (platekit-shaped).
- * Needs Playwright Chromium; prefers system Chrome when present.
+ * Uses Playwright's bundled Chromium by default; set PLATEKIT_CHROMIUM or
+ * CHROME_PATH to a real browser binary when you prefer system Chrome.
  *
  *   node docs/readme/render.mjs
  */
 import { chromium } from "playwright";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,10 +15,16 @@ const here = dirname(fileURLToPath(import.meta.url));
 const outDir = resolve(here, "../../assets/readme");
 mkdirSync(outDir, { recursive: true });
 
-const chrome =
-  process.env.PLATEKIT_CHROMIUM ||
-  process.env.CHROME_PATH ||
-  "/usr/local/bin/google-chrome";
+const candidates = [
+  process.env.PLATEKIT_CHROMIUM,
+  process.env.CHROME_PATH,
+  "/usr/local/bin/google-chrome",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
+].filter(Boolean);
+
+const executablePath = candidates.find((p) => existsSync(p));
 
 const jobs = [
   { html: "banner.html", out: "banner-light.png", sel: "#banner", dark: false },
@@ -26,10 +33,15 @@ const jobs = [
   { html: "tags.html", out: "tags-dark.png", sel: "#panel", dark: true },
 ];
 
-const browser = await chromium.launch({
-  executablePath: chrome,
-  args: ["--no-sandbox"],
-});
+const launchOpts = { args: ["--no-sandbox"] };
+if (executablePath) {
+  launchOpts.executablePath = executablePath;
+  console.log("using browser", executablePath);
+} else {
+  console.log("using Playwright bundled Chromium");
+}
+
+const browser = await chromium.launch(launchOpts);
 
 try {
   for (const job of jobs) {

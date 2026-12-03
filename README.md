@@ -181,7 +181,8 @@ Release zip: `scripts/release-bundle.sh <ver>` (needs `docs/release/notes-<ver>.
 To re-render the README plates (banner + status tags) after a palette change:
 
 ```bash
-# needs Playwright + Chrome; see docs/readme/render.mjs
+# needs Playwright (uses its bundled Chromium; optional CHROME_PATH / PLATEKIT_CHROMIUM)
+npm install playwright   # or reuse an existing install
 node docs/readme/render.mjs
 ```
 
