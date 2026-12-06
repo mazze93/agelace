@@ -10,3 +10,4 @@ test-results/
 playwright-report/
 CLAUDE.local.md
 e2e/shots/
+docs/readme/node_modules/

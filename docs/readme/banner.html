@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>agelace banner</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans+SC:wght@500;800&display=swap">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  .banner {
+    width: 1280px;
+    padding: 56px 64px 52px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 31px, color-mix(in oklab, var(--ink) 3.5%, transparent) 31px 32px),
+      radial-gradient(120% 85% at 62% 18%, transparent 40%, color-mix(in oklab, #6b4a1f 14%, transparent) 100%),
+      var(--paper);
+    color: var(--ink);
+    border: 1.4px solid var(--line);
+    position: relative;
+  }
+  .banner::before {
+    content: "";
+    position: absolute; inset: 8px;
+    border: 0.6px solid var(--line);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .mark {
+    font-family: "Alegreya Sans SC", var(--body);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.28em;
+    color: var(--accent-1);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent-2);
+  }
+  .lede {
+    font-family: var(--body);
+    font-size: 22px;
+    line-height: 1.45;
+    max-width: 38em;
+    color: var(--ink);
+  }
+  .meta {
+    margin-top: 28px;
+    display: flex;
+    gap: 28px;
+    font-family: "Alegreya Sans SC", var(--body);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--ink-muted);
+    text-transform: lowercase;
+  }
+  .meta span::before {
+    content: "";
+    display: inline-block;
+    width: 7px; height: 7px;
+    margin-right: 10px;
+    border-radius: 1px;
+    background: var(--accent-1);
+    vertical-align: middle;
+  }
+  .meta span:nth-child(2)::before { background: var(--accent-2); }
+  .meta span:nth-child(3)::before { background: var(--accent-3); }
+</style>
+</head>
+<body>
+  <div class="banner" id="banner">
+    <div class="mark">LOCAL-FIRST · FOLDER-BACKED · NO ACCOUNT</div>
+    <h1>agelace — <em>a workshop for a story world</em></h1>
+    <p class="lede">Pages, boards, a living Pattern, and a Forge that casts real fonts. Everything lives in a folder on your own computer — marked Canon, Proposed, or Question.</p>
+    <div class="meta">
+      <span>pages &amp; boards</span>
+      <span>the pattern</span>
+      <span>the forge</span>
+    </div>
+  </div>
+</body>
+</html>

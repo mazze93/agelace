@@ -23,6 +23,14 @@ resume point: `docs/journal/CHECKPOINT.md`. The Perplexity planning files are
 reference only, in `docs/reference/perplexity/`; its `test-report.md` "passes"
 tests that never ran against any code.
 
+**Packaging (product):** the core workshop stays free (or at most a one-time fee).
+Paid SKUs are **world templates** — drop-in `world/` packs that restyle the UI,
+ship type hands, boards, and optional niche engines — including IP shelves
+(Go South for Cunning; Engines of Heaven / Merchants of War / Theatre of Lights;
+the Perdurabo occult line). No account, no phone-home. Full decision record:
+`docs/product/PACKAGING.md`. Illustrated GitHub README assets live under
+`assets/readme/` (re-render with `node docs/readme/render.mjs`).
+
 **Decisions (2026-10-17)**
 - Story data lives in files on the host (`./world`, mounted at `/world`). This
   replaces the browser-storage plan in `docs/reference/perplexity/agelace.md`.
