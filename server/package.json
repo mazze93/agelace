@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@agelace/shared": "0.1.0",
-    "@fastify/static": "^10.1.6",
+    "@fastify/static": "^11.0.0",
     "@iconify-json/game-icons": "^1.2.4",
     "@iconify/types": "^2.0.0",
     "@iconify/utils": "^3.1.7",
