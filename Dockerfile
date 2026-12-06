@@ -9,7 +9,7 @@
 # ── build: app bundle, server bundle, built-in font library ─────────────
 # Runs on the builder's own platform: its output is JavaScript and fonts, so a
 # multi-arch build compiles once, natively, and only the copy stage is per-arch.
-FROM --platform=$BUILDPLATFORM docker.io/library/node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 AS build
+FROM --platform=$BUILDPLATFORM docker.io/library/node:26-bookworm-slim@sha256:28147155d47dc31abe0a46e0d12b59b2fb3d0a2dcc5dc65fce76a074180b16fe AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 COPY shared/package.json shared/
@@ -26,7 +26,7 @@ RUN node scripts/collect-fonts.mjs server/fonts-builtin && npm run build \
 
 # ── runtime: Node and the built files, nothing else ─────────────────────
 # Distroless: no shell, no npm, no apt. Node lives at /nodejs/bin/node.
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:59c479c9b8c123e66047315c968aa2d35e31ae5149c856e4110a79c8b3563f0b
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:cb606325b7ec4af55462cb0b424a53b452a5b4a894ffe841fcf1048d216fb9f8
 LABEL org.opencontainers.image.title="agelace" \
       org.opencontainers.image.description="A local-first story-world workshop: pages, boards, the Pattern and the Forge." \
       org.opencontainers.image.source="https://github.com/mazze93/agelace" \

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>agelace tags</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:wght@400&family=Alegreya+Sans+SC:wght@500;800&display=swap">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#fff; }
+  .panel {
+    width: fit-content;
+    display: flex;
+    gap: 18px;
+    padding: 14px;
+    background: var(--paper);
+  }
+  .tag-card {
+    position: relative;
+    width: 176px;
+    height: 108px;
+    background: var(--paper);
+    border: 1.4px solid var(--line);
+    border-radius: 3px;
+  }
+  .tag-inner {
+    position: absolute; left: 5px; top: 5px; right: 5px; bottom: 5px;
+    border: 0.6px solid var(--line);
+    opacity: 0.55;
+    border-radius: 2px;
+  }
+  .tag-stripe {
+    position: absolute; left: 5px; top: 5px; right: 5px; height: 5px;
+  }
+  .tag-num {
+    position: absolute; left: 14px; top: 24px;
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    opacity: 0.55;
+  }
+  .tag-name {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-46%);
+    text-align: center;
+    font-family: var(--display);
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .tag-caption {
+    position: absolute; left: 0; right: 0; bottom: 14px;
+    text-align: center;
+    font-family: "Alegreya Sans SC", var(--body);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ink-muted);
+  }
+</style>
+</head>
+<body>
+<div class="panel" id="panel">
+  <div class="tag-card"><div class="tag-inner"></div><div class="tag-stripe" style="background:var(--accent-1)"></div><div class="tag-num">01</div><div class="tag-name">Canon</div><div class="tag-caption">SETTLED</div></div>
+  <div class="tag-card"><div class="tag-inner"></div><div class="tag-stripe" style="background:var(--accent-2)"></div><div class="tag-num">02</div><div class="tag-name">Proposed</div><div class="tag-caption">IN PLAY</div></div>
+  <div class="tag-card"><div class="tag-inner"></div><div class="tag-stripe" style="background:var(--accent-3)"></div><div class="tag-num">03</div><div class="tag-name">Question</div><div class="tag-caption">OPEN</div></div>
+</div>
+</body>
+</html>
