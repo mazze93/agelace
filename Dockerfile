@@ -26,7 +26,7 @@ RUN node scripts/collect-fonts.mjs server/fonts-builtin && npm run build \
 
 # ── runtime: Node and the built files, nothing else ─────────────────────
 # Distroless: no shell, no npm, no apt. Node lives at /nodejs/bin/node.
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:cb606325b7ec4af55462cb0b424a53b452a5b4a894ffe841fcf1048d216fb9f8
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:205ca5a5517c7c6177471aa27774daa918e87e291796688877eded3b01e3f8b6
 LABEL org.opencontainers.image.title="agelace" \
       org.opencontainers.image.description="A local-first story-world workshop: pages, boards, the Pattern and the Forge." \
       org.opencontainers.image.source="https://github.com/mazze93/agelace" \
